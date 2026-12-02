@@ -52,11 +52,3 @@ videos/<env>/<algo>_seed<k>_final.mp4
 - **Stabilité** : `within_run_std` (bruit en fin d'entraînement autour de la tendance), `max_drawdown`
   (plus grosse chute de la courbe lissée), et écart-type du `final_reward` entre seeds.
 - Seuil par env = perf. initiale + 80 % de l'écart jusqu'à la meilleure perf. finale moyenne (`THRESHOLD_FRAC`).
-
-## Points d'attention pour l'analyse
-- Pour des temps comparables, lance les runs **séquentiellement sur la même machine**.
-- PPO utilise 8 envs en parallèle (CPU), SAC/TD3 un seul env avec 1 mise à jour par pas : le temps
-  mur dépend donc beaucoup de la machine. Précise-le dans ton rapport.
-- Coût : Humanoid (2 M de pas) avec SAC/TD3 est long (plusieurs heures/seed). Commence avec
-  `--timesteps` réduit. Le replay buffer (500k) de Humanoid occupe plusieurs Go de RAM.
-- `--which final` (défaut) évite le biais de sélection de `best_model`, choisi sur l'env d'évaluation.
